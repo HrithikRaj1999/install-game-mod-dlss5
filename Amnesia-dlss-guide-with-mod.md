@@ -24,18 +24,29 @@ Adds DLSS 5, DLAA (cleaner edges) and better contact shadows. No game file is ch
 
 1. **DLAA and CORTAO 1.3.1**
    - Where: [Nexus Mods, mod 55](https://www.nexusmods.com/amnesiathebunker/mods/55?tab=files) (free login)
+   - How:
+     1. Log in.
+     2. Click the orange button **Manual** at the top, then **Slow download**. It is free.
    - What it does: gives the game NVIDIA DLAA. DLSS 5 needs this, because the game has no DLSS of its own.
 2. **ReShade 6.8.0, the Addon version**
-   - Where: [reshade.me](https://reshade.me/downloads/ReShade_Setup_6.8.0_Addon.exe)
+   - Where: [direct download from reshade.me](https://reshade.me/downloads/ReShade_Setup_6.8.0_Addon.exe)
    - What it does: loads the two add-ons below. The normal ReShade without "Addon" does not work.
 3. **dlss5-bridge.addon64, version 1.4.13-pre8**
-   - Where: [NIGos on GitHub](https://github.com/NIGos/dlss5-bridge/releases/tag/v1.4.13-pre8)
+   - Where: [direct download](https://github.com/NIGos/dlss5-bridge/releases/download/v1.4.13-pre8/dlss5-bridge.addon64) or the [page of the author, NIGos](https://github.com/NIGos/dlss5-bridge/releases/tag/v1.4.13-pre8)
    - What it does: carries the picture from the DLAA mod (DirectX 11) to DLSS 5 (DirectX 12).
 4. **renodx-dlss5.addon64** and **nvngx_dlssnr.dll** (310.8.0)
-   - Where: [RenoDX Discord](https://discord.com/invite/renodx)
+   - Where: [RenoDX Discord](https://discord.com/invite/renodx) (free account)
+   - How:
+     1. Join the server.
+     2. Type the file name into the search box of the server, for example `renodx-dlss5.addon64`.
+     3. Take the version from the list at the end of this guide.
+     4. [Check both files](README.md#is-my-download-the-right-file) before you use them.
    - What they do: the first one switches DLSS 5 on, the second one is NVIDIA's DLSS 5 itself.
 5. **The files of this guide**
-   - Where: the folder [`files/amnesia-the-bunker`](files/amnesia-the-bunker) in this repo
+   - Where: [download this repo as a zip](https://github.com/HrithikRaj1999/install-game-mod-dlss5/archive/refs/heads/main.zip)
+   - How:
+     1. Click the link above and unpack the zip.
+     2. Open the folder `files\amnesia-the-bunker`.
    - What they do: `Patch-DLAA` joins the DLAA mod and ReShade, `ReShade.ini` holds the DLSS 5 strength.
 
 ---
@@ -80,7 +91,7 @@ Adds DLSS 5, DLAA (cleaner edges) and better contact shadows. No game file is ch
 ## 4. Install ReShade
 
 1. **Run the ReShade Addon setup**
-   1. Choose `AmnesiaTheBunker.exe`.
+   1. Click **Browse** and choose `AmnesiaTheBunker.exe` in the game folder.
    2. Choose **OpenGL**.
    3. Skip the effect packages.
    4. Finish.
@@ -90,7 +101,7 @@ Adds DLSS 5, DLAA (cleaner edges) and better contact shadows. No game file is ch
      - Named `opengl32.dll`, ReShade sees only OpenGL. DLSS 5 stops after about 4 frames.
      - Named `dxgi.dll`, ReShade sees only DirectX. DLSS 5 stops after 1 frame.
      - Named `ReShade64.dll`, it sees both, and DLSS 5 keeps running.
-3. **Copy `ReShade.ini` from this repo into the game folder. Replace the old one.** It contains:
+3. **Copy [`ReShade.ini`](files/amnesia-the-bunker/ReShade.ini) from this repo into the game folder. Replace the old one.** It contains:
    - `KeyOverlay=35` - the **End** key opens ReShade. The DLAA mod already uses Home.
    - `NeuralUplift=1` - DLSS 5 is on (0 = off)
    - `NRIntensity=1` - total strength, 1 = full
@@ -106,8 +117,8 @@ Adds DLSS 5, DLAA (cleaner edges) and better contact shadows. No game file is ch
 ReShade has a name now that the game does not load by itself. This tool tells the DLAA mod to load it.
 
 1. **Copy these two files from this repo into the game folder**
-   - `Patch-DLAA.bat`
-   - `Patch-DLAA.ps1`
+   - [`Patch-DLAA.bat`](files/amnesia-the-bunker/Patch-DLAA.bat)
+   - [`Patch-DLAA.ps1`](files/amnesia-the-bunker/Patch-DLAA.ps1)
 2. **Double-click `Patch-DLAA.bat`**
    - It must say: `DONE. The DLAA mod now loads ReShade64.dll too.`
    - What it changes: one entry in the mod's `dbghelp.dll`. Nothing else.

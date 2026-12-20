@@ -10,10 +10,12 @@ Step-by-step guides in simple words. Every change shows the exact value and what
 
 ## Before you start
 
-1. **Get this repo.** Click **Code > Download ZIP** and unpack it. The guides use the small files in the `files` folder.
+1. **Get this repo.** [Download it as a zip](https://github.com/HrithikRaj1999/install-game-mod-dlss5/archive/refs/heads/main.zip) and unpack it. The guides use the small files in the `files` folder.
 2. **Graphics card.** Everything was tested on one PC only: RTX 5070 Ti, NVIDIA driver 621.47, Windows 11, 2560x1440. Plan on an RTX 50 card for DLSS 5.
+   - Update your driver first: [NVIDIA drivers](https://www.nvidia.com/en-us/drivers/)
 3. **Show file endings.** In File Explorer choose **View > Show > File name extensions**. Otherwise you cannot see if a file is called `ReShade.ini` or `ReShade.ini.txt`.
-4. **Back up first.** Each guide tells you what to copy and how to undo everything.
+4. **Unpacking.** Windows 11 opens `.zip` and `.rar` files by itself. On Windows 10 use [7-Zip](https://www.7-zip.org/) for `.rar` files.
+5. **Back up first.** Each guide tells you what to copy and how to undo everything.
 
 ## What is not in this repo
 

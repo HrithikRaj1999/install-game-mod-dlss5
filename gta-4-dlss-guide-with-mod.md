@@ -28,9 +28,11 @@ We installed the game with way A. Every file and value in way B was compared wit
 
 # Way A: one click
 
-1. Open [this repo](https://github.com/HrithikRaj1999/gta-4-dlss5-setup-ray-path-tracing-enabled) and click **Code > Download ZIP**.
+1. [Download the installer as a zip](https://github.com/HrithikRaj1999/gta-4-dlss5-setup-ray-path-tracing-enabled/archive/refs/heads/main.zip) from [this repo](https://github.com/HrithikRaj1999/gta-4-dlss5-setup-ray-path-tracing-enabled).
 2. Unpack the zip.
 3. Remove all launch options of GTA IV in Steam.
+   1. In Steam, right-click the game and choose **Properties > General**.
+   2. Empty the box **Launch Options**.
    - Why: the mod uses its own file `commandline.txt`.
 4. Double-click `install_GTA_IV_DLSS5.exe`.
    - What it does: finds the game, downloads the mods from their authors (about 4.4 GB) and writes all values from way B.
@@ -49,36 +51,49 @@ That is all. Continue with [Check that it works](#check-that-it-works).
 
 1. **Compatibility mod 1.8.0 and Remix runtime 1.8.0**
    - Where: [xoxor4d on GitHub](https://github.com/xoxor4d/gta4-rtx/releases/tag/v1.8.0)
-     - `GTAIV-Remix-CompatibilityMod-1.8.0.zip`
-     - `GTAIV-Remix-RemixRuntime-1.8.0.zip`
+     - [`GTAIV-Remix-CompatibilityMod-1.8.0.zip`](https://github.com/xoxor4d/gta4-rtx/releases/download/v1.8.0/GTAIV-Remix-CompatibilityMod-1.8.0.zip) (211 MB)
+     - [`GTAIV-Remix-RemixRuntime-1.8.0.zip`](https://github.com/xoxor4d/gta4-rtx/releases/download/v1.8.0/GTAIV-Remix-RemixRuntime-1.8.0.zip) (532 MB)
    - What they do: the first one prepares the game for path tracing. The second one is RTX Remix with path tracing, DLSS, frame generation and DLSS 5.
 2. **Base textures**
    - Where: [gta4-rtx-base-mod on GitHub](https://codeload.github.com/xoxor4d/gta4-rtx-base-mod/zip/c8bad49d384a4f38d48276685cf7f02d2cf34bb4)
    - What it does: tells the mod which surfaces are metal, glass, water or lamps.
 3. **AutoPBR textures 1.1.0**
-   - Where: [Google Drive, linked by the mod author](https://drive.usercontent.google.com/download?id=1eaLnOcZI6n5CYMLwG_d0DWCzdxlinCsx&export=download&confirm=t)
+   - Where: [Google Drive, linked by the mod author](https://drive.usercontent.google.com/download?id=1eaLnOcZI6n5CYMLwG_d0DWCzdxlinCsx&export=download&confirm=t) (1.1 GB)
    - What it does: adds bumps and shine to the rest of the surfaces.
 4. **Optional: HD textures**, A WARCACORTX 1.5 (7 GB)
    - Where: [Nexus Mods, mod 858](https://www.nexusmods.com/gta4/mods/858?tab=files) (free login)
+   - How:
+     1. Log in.
+     2. Click the orange button **Manual** at the top, then **Slow download**. It is free.
    - What it does: sharper walls, roads and cars. You need at least 10 GB of graphics memory.
 5. **Optional: new Niko**, Back from Vice City 1.1
    - Where: [Nexus Mods, mod 1879](https://www.nexusmods.com/gta4/mods/1879?tab=files). Take both 1.1 files, the main file and "RTX Materials".
+   - How:
+     1. Log in.
+     2. Click the orange button **Manual** at the top, then **Slow download**. It is free.
    - What it does: new head, hair, beard, hands and clothes.
 6. **The files of this guide**
-   - Where: the folder [`files/gta-4`](files/gta-4) in this repo
+   - Where: [download this repo as a zip](https://github.com/HrithikRaj1999/install-game-mod-dlss5/archive/refs/heads/main.zip)
+   - How:
+     1. Click the link above and unpack the zip.
+     2. Open the folder `files\gta-4`.
 
 ---
 
 ## 2. Prepare the game
 
 1. **Find the game folder**
-   - It is the folder with `GTAIV.exe`, usually called `GTAIV`.
+   - Steam: right-click the game, choose **Manage > Browse local files** and open `GTAIV`.
+   - Rockstar launcher: open **Settings**, click the game and choose **View installation folder**.
+   - You are in the right place when you see `GTAIV.exe`.
 2. **Check the version**
    1. Right-click `GTAIV.exe` and choose **Properties > Details**.
    2. It must say `1.2.0.59`.
 3. **Copy the whole folder to another drive**
    - What it does: you can always go back.
 4. **Remove all launch options of GTA IV in Steam**
+   1. In Steam, right-click the game and choose **Properties > General**.
+   2. Empty the box **Launch Options**.
    - Why: the mod uses its own file `commandline.txt`.
 5. **Only if you already use the normal FusionFix mod**
    - Rename the folder `update` to `update_originalFF`.
@@ -120,7 +135,7 @@ The order matters. Always choose **Replace**.
 
 ## 4. Graphics settings: `user.conf`
 
-**Copy `user.conf` from [`files/gta-4`](files/gta-4) into the game folder.** This is what each line does. "Before" is the value of the mod.
+**Copy [`user.conf`](files/gta-4/user.conf) into the game folder.** This is what each line does. "Before" is the value of the mod.
 
 1. **DLSS and frame generation**
    - `rtx.graphicsPreset = 4` - "Custom", so Remix keeps our values
@@ -268,7 +283,7 @@ Rain, fog and storm stay as the author made them.
 
 ## 7. Shinier cars
 
-1. **Copy `a_dlss5_cars.toml` from [`files/gta-4`](files/gta-4)**
+1. **Copy [`a_dlss5_cars.toml`](files/gta-4/a_dlss5_cars.toml)**
    - Into: `rtx_comp\addon_settings`
 2. **It holds one value**
    - `vehicle_dirt_expo = 6.00` (before: 3.00)
@@ -347,7 +362,7 @@ Rain, fog and storm stay as the author made them.
 4. **The picture is black or very dark**
    - Check that `timecycle_colorcorrection_influence` is `2.00`, then restart the game.
 5. **The game does not start**
-   - Install Microsoft's **DirectX End-User Runtimes (June 2010)**.
+   - Install Microsoft's [DirectX End-User Runtimes (June 2010)](https://www.microsoft.com/en-us/download/details.aspx?id=8109).
    - Check that the game has no launch options in Steam.
 
 ---

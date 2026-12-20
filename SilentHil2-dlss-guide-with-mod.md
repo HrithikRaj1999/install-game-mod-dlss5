@@ -22,17 +22,29 @@ Adds DLSS 5, newer DLSS and frame generation files, removes film grain and gives
 ## 1. Download these files
 
 1. **ReShade 6.8.0, the Addon version**
-   - Where: [reshade.me](https://reshade.me/downloads/ReShade_Setup_6.8.0_Addon.exe)
+   - Where: [direct download from reshade.me](https://reshade.me/downloads/ReShade_Setup_6.8.0_Addon.exe)
    - What it does: loads the DLSS 5 add-on and the colour filter. The normal ReShade without "Addon" does not work.
 2. **renodx-dlss5.addon64** and **nvngx_dlssnr.dll** (310.8.0)
-   - Where: [RenoDX Discord](https://discord.com/invite/renodx)
+   - Where: [RenoDX Discord](https://discord.com/invite/renodx) (free account)
+   - How:
+     1. Join the server.
+     2. Type the file name into the search box of the server, for example `renodx-dlss5.addon64`.
+     3. Take the version from the list at the end of this guide.
+     4. [Check both files](README.md#is-my-download-the-right-file) before you use them.
    - What they do: the first one switches DLSS 5 on, the second one is NVIDIA's DLSS 5 itself.
 3. **nvngx_dlss.dll** and **nvngx_dlssg.dll** (we used 310.8.0)
-   - Where: [NVIDIA Streamline on GitHub](https://github.com/NVIDIA-RTX/Streamline/releases). Take the zip without "aarch64" or "arm64ec" in its name. The files are in `bin\x64`.
-   - Do not take the files from `bin\x64\development`. Those are for developers.
+   - Where: [NVIDIA Streamline on GitHub](https://github.com/NVIDIA-RTX/Streamline/releases)
+   - How:
+     1. Open **Assets** of the newest version.
+     2. Download the zip without "aarch64" or "arm64ec" in its name.
+     3. Open the folder `bin\x64` in the zip and take the two files.
+     4. Do not take them from `bin\x64\development`. Those are for developers.
    - What they do: newer DLSS (sharper picture) and newer frame generation. The versions on NVIDIA's page differ a little from the ones we tested.
 4. **The files of this guide**
-   - Where: the folder [`files/silent-hill-2`](files/silent-hill-2) in this repo
+   - Where: [download this repo as a zip](https://github.com/HrithikRaj1999/install-game-mod-dlss5/archive/refs/heads/main.zip)
+   - How:
+     1. Click the link above and unpack the zip.
+     2. Open the folder `files\silent-hill-2`.
    - What they do: `ReShade.ini` holds the DLSS 5 strength, `ReShadePreset.ini` the colours and `Vivid.fx` is the filter.
 
 Do **not** use `dlss5-bridge.addon64` in this game. It crashed the game at the start.
@@ -47,7 +59,10 @@ Do **not** use `dlss5-bridge.addon64` in this game. It crashed the game at the s
       - What it does: frame generation needs it.
    3. Restart the PC if you changed it.
 2. **Find the Win64 folder**
-   - It is here: `<game folder>\SHProto\Binaries\Win64`
+   1. Open the game folder.
+      - Epic Games: open **Library**, click the three dots on the game, choose **Manage** and click the folder icon.
+      - Steam: right-click the game and choose **Manage > Browse local files**.
+   2. Open `SHProto`, then `Binaries`, then `Win64`.
    - You are in the right place when you see `SHProto-Win64-Shipping.exe`.
    - This guide calls it **the Win64 folder**.
 3. **Start the game once, reach the main menu and close it**
@@ -84,7 +99,7 @@ Close the game first.
 ## 4. Install ReShade and the add-on
 
 1. **Run the ReShade Addon setup**
-   1. Choose `SHProto-Win64-Shipping.exe` in the Win64 folder. Not `SHProto.exe`.
+   1. Click **Browse** and choose `SHProto-Win64-Shipping.exe` in the Win64 folder. Not `SHProto.exe`.
    2. Choose **DirectX 10/11/12**.
    3. Skip the effect packages.
    4. Finish.
@@ -92,9 +107,9 @@ Close the game first.
 2. **Copy `renodx-dlss5.addon64` into the Win64 folder**
    - What it does: switches DLSS 5 on.
 3. **Copy everything from `files/silent-hill-2` into the Win64 folder. Choose Replace.**
-   - `ReShade.ini`
-   - `ReShadePreset.ini`
-   - the folder `reshade-shaders`
+   - [`ReShade.ini`](files/silent-hill-2/ReShade.ini)
+   - [`ReShadePreset.ini`](files/silent-hill-2/ReShadePreset.ini)
+   - the folder `reshade-shaders` with [`Vivid.fx`](files/silent-hill-2/reshade-shaders/Shaders/Vivid.fx) in it
 
 ### What is in `ReShade.ini`
 
@@ -130,6 +145,7 @@ These are the sliders of the filter **Realistic horror look**:
 Close the game first. It can overwrite the file.
 
 1. **Open this file in Notepad**
+   - Press **Windows + R**, paste the path and press Enter.
    - `%LOCALAPPDATA%\SilentHill2\Saved\Config\Windows\Engine.ini`
 2. **Add these lines at the very end and save**
 
