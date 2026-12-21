@@ -119,10 +119,13 @@ Close the game first.
 - `AutoSavePreset=1` - slider changes are saved by themselves
 - `[RenoDX.DLSS5]`
   - `NeuralUplift=1` - DLSS 5 is on (0 = off)
-  - `NREnableUpscaling=0` - DLSS 5 does not enlarge the picture. The game's own DLSS does that.
-  - `NRGlobalTone=0.49` - how much DLSS 5 may change the brightness of the whole picture. 1.00 looked dim and grey.
-  - `NRLocalTone=0.49` - the same for small areas. 1.00 made the shadows nearly black.
-  - `NRLocalStructure=0.59` - how much it redraws small details. 1.00 looked waxy.
+  - `NRIntensity=1` - DLSS 5 at full strength
+  - `NRGlobalTone=1` - how much DLSS 5 may change the brightness of the whole picture. 1 = full.
+  - `NRLocalTone=1` - the same for small areas. 1 = full.
+  - `NRLocalStructure=1` - how much it redraws small details. 1 = full.
+  - `NREnableUpscaling=1` - the add-on's normal value. In this game DLSS 5 still works at your full resolution, because the game's own DLSS enlarges the picture first.
+  - The other lines are the add-on's normal values. The add-on writes them by itself.
+  - Too dark or waxy for you? In the RenoDX-DLSSNR tab, lower Global Tone and Local Tone to 0.49 and Structure to 0.59.
 
 ### What is in `ReShadePreset.ini`
 
@@ -190,10 +193,10 @@ Start the game and open the display and graphics settings.
 2. **Open the tab RenoDX-DLSSNR**
    - It must say: `ACTIVE - NR INJECTED`
 3. **Check the three sliders**
-   - **Global Tone Intensity:** `0.49`
-   - **Local Tone Intensity:** `0.49`
-   - **Structure Intensity:** `0.59`
-     - Do not click the round arrow next to a slider. It sets it back to `1.00`, full strength.
+   - **Global Tone Intensity:** `1.00`
+   - **Local Tone Intensity:** `1.00`
+   - **Structure Intensity:** `1.00`
+     - `1.00` is full strength, the add-on's normal value. The round arrow next to a slider also sets `1.00`.
 4. **Open the Home tab of ReShade**
    - `Realistic horror look (F7)` must be ticked.
 5. **Press Home again to close ReShade**
@@ -211,8 +214,9 @@ Start the game and open the display and graphics settings.
 1. **The game crashes at the start**
    1. Make sure `dlss5-bridge.addon64` is not in the Win64 folder.
    2. Make sure you did not copy any `sl.` files.
-2. **The picture is dim or grey**
-   - Check the three sliders in part 7. `1.00` is too strong.
+2. **The picture is too dark, grey or waxy for you**
+   - Lower the sliders in part 7: Global Tone and Local Tone to `0.49`, Structure to `0.59`.
+   - That is softer than our setup. Both work.
 3. **The FPS number is only half as high**
    - Look at it while the game is in front. Frame generation pauses when you switch to another window.
 4. **Low FPS**
