@@ -220,6 +220,9 @@ Start the game and open **Options**.
 4. **The whole screen is black**
    1. Wait. The game fades from black when it loads a level.
    2. Set **Display Mode** to `Borderless`.
+5. **The game freezes when you quit**
+   - With the mods, the game can stop responding after you click Quit. Windows closes it after a few seconds.
+   - It happens at the very end only, after the game has saved. In our test it never froze while playing (1 h 40 min).
 
 ---
 

@@ -41,6 +41,9 @@ We installed the game with way A. Every file and value in way B was compared wit
 6. Leave the installer window open until you close the game once.
    - What it does: it finishes the colours then.
 
+7. Copy [`GTAIV.EFLC.FusionFix.cfg`](files/gta-4/GTAIV.EFLC.FusionFix.cfg) into the folder `plugins` in the game folder. Choose **Replace**.
+   - What it does: FusionFix gets exactly the same settings as our game. The installer sets only the car camera lines.
+
 That is all. Continue with [Check that it works](#check-that-it-works).
 
 ---
@@ -205,14 +208,15 @@ These are starting values that we did not test. Change the lines in `user.conf`:
 
 ## 5. Car camera
 
-1. **Open `plugins\GTAIV.EFLC.FusionFix.cfg` in Notepad**
-2. **Find `[MISC]` and set these lines below it.** Add the ones that are missing.
+1. **Copy [`GTAIV.EFLC.FusionFix.cfg`](files/gta-4/GTAIV.EFLC.FusionFix.cfg) into the folder `plugins`. Choose Replace.**
+   - What it does: FusionFix gets exactly the same settings as our game.
+2. **These are the car camera lines in it, below `[MISC]`:**
    - `CenteredVehCam = 1` - the camera stays exactly behind the car (0 = a little to the side)
    - `CameraTurnSpeedKBInCar = 7` - with the mouse, it swings back at full speed (0 = slow, 7 = fastest)
    - `CameraTurnSpeedPadInCar = 7` - the same with a controller
    - `DelayBeforeCenteringCameraKBInCar = 0` - with the mouse, it does not wait before it swings back
    - `DelayBeforeCenteringCameraPadInCar = 0` - the same with a controller
-3. **These lines come from the mod. Leave them:**
+3. **These lines come from the mod:**
    - `Windowed = 1` and `BorderlessWindowed = 1` - borderless window
    - `SkipIntro = 1` - skips the intro videos
    - `RawInput = 1` - direct mouse control
@@ -395,7 +399,7 @@ Every file and value of way B on one page. Way A writes the same values. All pat
    - `rtx-remix\mods\gta4rtx_commit.txt`, `gta4rtx_delivery.txt`, `gta4rtx_autopbr_delivery.txt` - notes about the texture version
 2. **`user.conf`** - 32 lines, copy [the file](files/gta-4/user.conf) as it is ([step 4](#4-graphics-settings-userconf))
    - Slower card? Delete the lines from [Slower cards](#slower-cards).
-3. **`plugins\GTAIV.EFLC.FusionFix.cfg`** ([step 5](#5-car-camera))
+3. **`plugins\GTAIV.EFLC.FusionFix.cfg`** - copy [the file](files/gta-4/GTAIV.EFLC.FusionFix.cfg) as it is ([step 5](#5-car-camera)). Our changes in it:
    - `CenteredVehCam = 1`
    - `CameraTurnSpeedKBInCar = 7` and `CameraTurnSpeedPadInCar = 7`
    - `DelayBeforeCenteringCameraKBInCar = 0` and `DelayBeforeCenteringCameraPadInCar = 0`
