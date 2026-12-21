@@ -381,6 +381,37 @@ Rain, fog and storm stay as the author made them.
 
 ---
 
+# All settings in one place
+
+Every file and value of way B on one page. Way A writes the same values. All paths start in the game folder.
+
+1. **From the mod, do not change** ([step 3](#3-copy-the-mods))
+   - `commandline.txt`: `-d3dst` `-availablevidmem 4096` `-nomemrestrict` `-forcer2vb` `-noswapdelay` `-noprecache`
+     - What it does: start options of the mod, for example more video memory for the game.
+   - `update\common\data\visualSettings.dat` comes from FusionFix for RTX. It makes car lights less blinding:
+     - `car.taillight.emissive.on` `9.00` (game: 15.00)
+     - `car.indicator.emissive.on` `12.00` (game: 18.00)
+     - `car.siren.intensity` `18.00` (game: 35.00)
+   - `rtx-remix\mods\gta4rtx_commit.txt`, `gta4rtx_delivery.txt`, `gta4rtx_autopbr_delivery.txt` - notes about the texture version
+2. **`user.conf`** - 32 lines, copy [the file](files/gta-4/user.conf) as it is ([step 4](#4-graphics-settings-userconf))
+   - Slower card? Delete the lines from [Slower cards](#slower-cards).
+3. **`plugins\GTAIV.EFLC.FusionFix.cfg`** ([step 5](#5-car-camera))
+   - `CenteredVehCam = 1`
+   - `CameraTurnSpeedKBInCar = 7` and `CameraTurnSpeedPadInCar = 7`
+   - `DelayBeforeCenteringCameraKBInCar = 0` and `DelayBeforeCenteringCameraPadInCar = 0`
+4. **`rtx_comp\weather_presets\`**: `sunny_windy.conf`, `sunny.conf`, `clear.conf` ([step 6](#6-bluer-sky-and-clearer-air))
+   - Old and new value of every line are in step 6.
+5. **`rtx_comp\addon_settings\a_dlss5_cars.toml`** ([step 7](#7-shinier-cars))
+   - `vehicle_dirt_expo = 6.00`
+6. **`rtx_comp\comp_settings.toml`**, after the first start ([step 8](#8-first-start-and-colours))
+   - `timecycle_desaturation_enabled = false`
+   - `timecycle_colorcorrection_influence = 2.00` - only check it
+7. **`rtx-remix\mods\0_dlss5_hd_fixes\mod.usda`**, only with the HD textures ([step 9](#9-optional-hd-textures))
+   - `metallic_constant = 0`
+   - `reflection_roughness_constant = 0.045`
+
+---
+
 # Credits
 
 - [gta4-rtx and the base textures](https://github.com/xoxor4d/gta4-rtx) by xoxor4d and contributors

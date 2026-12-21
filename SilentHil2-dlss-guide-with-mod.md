@@ -233,6 +233,55 @@ Start the game and open the display and graphics settings.
 
 ---
 
+## 10. All settings in one place
+
+Every file and value of this setup on one page. Use it to check your game.
+
+1. **In the Win64 folder** (`<game folder>\SHProto\Binaries\Win64`)
+   - `dxgi.dll` - ReShade, made by the setup ([step 4](#4-install-reshade-and-the-add-on))
+   - `renodx-dlss5.addon64` and `nvngx_dlssnr.dll` - DLSS 5 ([step 3](#3-add-the-nvidia-files) and [step 4](#4-install-reshade-and-the-add-on))
+   - [`ReShade.ini`](files/silent-hill-2/ReShade.ini) - DLSS 5 strength, copy it as it is ([values](#what-is-in-reshadeini))
+   - [`ReShadePreset.ini`](files/silent-hill-2/ReShadePreset.ini) - colours, copy it as it is ([values](#what-is-in-reshadepresetini))
+   - `reshade-shaders\Shaders\`[`Vivid.fx`](files/silent-hill-2/reshade-shaders/Shaders/Vivid.fx) - the colour filter
+2. **In the plugin folders** ([step 3](#3-add-the-nvidia-files))
+   - `<game folder>\SHProto\Plugins\DLSS\Binaries\ThirdParty\Win64\nvngx_dlss.dll` - 310.8.0
+   - `<game folder>\SHProto\Plugins\Streamline\Binaries\ThirdParty\Win64\nvngx_dlssg.dll` - 310.8.0
+3. **`%LOCALAPPDATA%\SilentHill2\Saved\Config\Windows\Engine.ini`** ([step 5](#5-remove-film-grain-and-coloured-edges))
+   - These lines at the very end:
+
+   ```ini
+   [SystemSettings]
+   r.FilmGrain=0
+   r.SceneColorFringeQuality=0
+   ```
+
+4. **The game options** ([step 6](#6-set-the-game-options))
+   - Set them in the game menu. Do not type them into the file.
+   - The game saves them in `GameUserSettings.ini`, in the same folder as `Engine.ini`. To check, these lines should be:
+     - `FullscreenMode=0` - Fullscreen
+     - `ResolutionSizeX=2560` and `ResolutionSizeY=1440` - your monitor
+     - `bUseVSync=False` - V-Sync off
+     - `FrameRateLimit=0.000000` - no FPS limit
+     - `bUseHDRDisplayOutput=False` - HDR off
+     - `bUseDynamicResolution=False`
+     - The quality lines. `3` is Epic:
+
+       ```ini
+       sg.ResolutionQuality=100
+       sg.ViewDistanceQuality=3
+       sg.AntiAliasingQuality=3
+       sg.ShadowQuality=3
+       sg.GlobalIlluminationQuality=3
+       sg.ReflectionQuality=3
+       sg.PostProcessQuality=3
+       sg.TextureQuality=3
+       sg.EffectsQuality=3
+       sg.FoliageQuality=3
+       sg.ShadingQuality=3
+       ```
+
+---
+
 ## Files we tested
 
 | File | Version | SHA-256 |

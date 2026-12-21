@@ -235,6 +235,94 @@ Start the game and open **Options**.
 
 ---
 
+## 12. All settings in one place
+
+Every file and value of this setup on one page. Use it to check your game.
+
+1. **In the game folder**
+   - [`ReShade.ini`](files/amnesia-the-bunker/ReShade.ini) - copy it as it is ([step 4](#4-install-reshade))
+     - `NeuralUplift=1`, `NRIntensity=1`, `NRGlobalTone=0.5`, `NRLocalTone=0.5`, `NRLocalStructure=0.6`, `NRUICorrection=0`, `KeyOverlay=35`
+   - `dlss5-bridge.cfg` - the game makes it at the first start ([step 6](#6-add-dlss-5))
+     - We changed only `vk_mirror=0`. The bridge wrote all other lines itself.
+     - `stage=3` is DLSS 5 on, `stage=0` is off.
+     - Our whole file, to compare:
+
+   ```ini
+   vk_mirror=0
+   synth=0
+   synth_after=0
+   source=auto
+   ofa_grid=2
+   ofa_perf=20
+   mv_sign_x=0
+   mv_sign_y=0
+   vk_present=0
+   vk_sync=0
+   stage=3
+   mode=2
+   skip_game=1
+   flags=-1
+   subrects=1
+   reset_every=0
+   pixels=0
+   dred=1
+   skip_exe=1
+   unwrap=1
+   ```
+
+   - `BunkerDLAA.ini` - leave it as the mod made it. We changed nothing.
+     - `MenuKey=36` means the **Home** key opens the DLAA menu.
+   - `dbghelp.dll` - changed by `Patch-DLAA` ([step 5](#5-join-the-dlaa-mod-and-reshade)). The original stays as `dbghelp_original.dll`.
+2. **The game options file**
+   - Where: `Documents\My Games\Amnesia The Bunker\Main\<your name>_user_settings.cfg`
+   - Close the game before you open it. The game writes this file when it closes.
+   - Line `<Screen ...>`, the values from [step 7](#7-set-the-game-options):
+     - `FullScreen="borderless"` - Display Mode Borderless
+     - `Width="2560"` and `Height="1440"` - your monitor
+     - `ResolutionScale="1.000000"` - Resolution Scale 100
+     - `DynamicResolution="false"`
+     - `Vsync="false"`
+     - `RefreshRate="120"` - we had this with Framerate 120 FPS
+     - `Gamma="1.200000"` - `Brightness` and `Contrast` stay at `1.000000`
+   - Line `<Engine ...>`
+     - `LimitFPS="true"` and `GameplayUpdateRate="120"` - we had these with Framerate 120 FPS
+   - Line `<Graphics ...>`, all values on our PC:
+
+     ```text
+     TextureQuality="0"
+     TextureFilter="2"
+     TextureAnisotropy="16.000000"
+     SSAOActive="true"
+     SSAOQuality="0"
+     DepthOfFieldQuality="2"
+     BloomActive="true"
+     WorldReflection="true"
+     Refraction="true"
+     ShadowsActive="true"
+     ShadowQuality="2"
+     ShadowResolution="2"
+     ParallaxQuality="0"
+     ParallaxEnabled="true"
+     OcclusionTestLights="true"
+     SkinShadingActive="true"
+     FilmGrainActive="false"
+     IrradianceSpecular="true"
+     SphericalHarmonics="true"
+     DirLightSliceNum="4"
+     EdgeSmooth="false"
+     ForceShaderModel3And4Off="false"
+     UndergrowthQuality="0"
+     TerrainTessellation="3"
+     TerrainQuality="2"
+     SkipReflection="false"
+     SkipRefraction="false"
+     SoftParticles="true"
+     ```
+
+     - The ones from step 7: `SSAOActive`, `TextureFilter` with `TextureAnisotropy`, and `FilmGrainActive`.
+
+---
+
 ## Files we tested
 
 | File | Version | SHA-256 |
