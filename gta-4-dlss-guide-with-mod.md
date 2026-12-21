@@ -1,19 +1,41 @@
 # GTA IV: The Complete Edition - path tracing and DLSS 5 guide
 
-Adds real path tracing (RTX Remix), DLSS 5, frame generation, better textures and an optional new Niko.
+This guide makes GTA IV look much more real.
 
-**Tested on:** version 1.2.0.59, RTX 5070 Ti, driver 621.47, Windows 11, 2560x1440.
+**What you get:** real path tracing (RTX Remix), DLSS 5, frame generation and better textures. A new Niko is optional.
 
-**What you can expect:** about 57 to 69 FPS in short tests. The HD textures and the new Niko cost a few FPS.
+**We tested it on:** version 1.2.0.59, RTX 5070 Ti, driver 621.47, Windows 11, 2560x1440.
 
-**You need**
+**How smooth it runs:** about 57 to 69 FPS in short tests. FPS means pictures per second. More is smoother.
 
-- GTA IV: The Complete Edition **1.2.0.59**, from Steam or the Rockstar launcher
-- An RTX 5070 or faster for everything
-  - RTX 5060: we switch DLSS 5 off, to keep the game smooth
-  - RTX 40: no DLSS 5
-  - RTX 20 and 30: no DLSS 5 and no frame generation
-- About 12 GB of free space, and 17 GB more for the HD textures
+The HD textures and the new Niko cost a few FPS.
+
+## Before you start
+
+Check these things first:
+
+- [ ] You have GTA IV: The Complete Edition, version **1.2.0.59**.
+- [ ] You got it from Steam or the Rockstar launcher.
+- [ ] You have an RTX 5070 or faster. Then you get everything.
+- [ ] Slower card? This is what changes:
+  - RTX 5060: we switch DLSS 5 off, to keep the game smooth.
+  - RTX 40: no DLSS 5.
+  - RTX 20 and 30: no DLSS 5 and no frame generation.
+- [ ] You have about 12 GB of free space.
+- [ ] For the HD textures, you have 17 GB more.
+
+## Words you will see
+
+- **Game folder** - the folder where GTA IV is installed. You see the file `GTAIV.exe` in it.
+- **Zip file** - one file with many files packed inside. You open or unpack it to get them.
+- **Notepad** - the simple text program that comes with Windows.
+- **Mod** - an add-on made by fans. It changes the game.
+- **Path tracing** - a way to draw light like in real life. Light bounces off walls, glass and water.
+- **RTX Remix** - a tool from NVIDIA. It brings path tracing to old games.
+- **DLSS and DLSS 5** - smart NVIDIA tricks. DLSS makes the game faster. DLSS 5 improves details, light and colour.
+- **Frame generation** - your graphics card adds extra pictures between the real ones. The game looks smoother.
+
+## Pick a way
 
 There are two ways. Both give you the same result.
 
@@ -22,130 +44,170 @@ There are two ways. Both give you the same result.
 | [A. One click](#way-a-one-click) | Everyone. We tested this way. |
 | [B. By hand](#way-b-by-hand) | You want to see and understand every change. It has the same steps as way A. |
 
-We installed the game with way A. Every file and value in way B was compared with that working game, but nobody has done way B by hand from the start yet.
+⚠️ **Honest note:** we installed our game with way A.
+
+Then we compared every file and value of way B with that game.
+
+But nobody has done way B by hand from the start yet.
 
 ---
 
 # Way A: one click
 
-1. [Download the installer as a zip](https://github.com/HrithikRaj1999/gta-4-dlss5-setup-ray-path-tracing-enabled/archive/refs/heads/main.zip) from [this repo](https://github.com/HrithikRaj1999/gta-4-dlss5-setup-ray-path-tracing-enabled).
-2. Unpack the zip.
-3. Remove all launch options of GTA IV in Steam.
-   1. In Steam, right-click the game and choose **Properties > General**.
-   2. Empty the box **Launch Options**.
-   - Why: the mod uses its own file `commandline.txt`.
+1. Click [Download the installer as a zip](https://github.com/HrithikRaj1999/gta-4-dlss5-setup-ray-path-tracing-enabled/archive/refs/heads/main.zip). It comes from [this GitHub page](https://github.com/HrithikRaj1999/gta-4-dlss5-setup-ray-path-tracing-enabled).
+2. Unpack the zip. Right-click it and click **Extract All**, then **Extract**.
+   - ✅ Check: you see a new folder next to the zip.
+3. Clear the GTA IV launch options in Steam:
+   1. In Steam, right-click GTA IV and click **Properties**.
+   2. Click **General**.
+   3. Delete all text in the box **Launch Options**.
+   - 💡 Why: launch options are extra start commands. The mod uses its own file `commandline.txt` for that.
 4. Double-click `install_GTA_IV_DLSS5.exe`.
-   - What it does: finds the game, downloads the mods from their authors (about 4.4 GB) and writes all values from way B.
-   - Windows may warn you, because the file is not signed. Choose **More info > Run anyway**.
+   - 💡 Why: it finds the game and downloads the mods from their makers (about 4.4 GB).
+   - 💡 Then it writes all values from way B.
+   - ⚠️ Careful: Windows may warn you, because the file is not signed.
+   - ⚠️ If it does, click **More info**, then **Run anyway**.
 5. Start the game. The first start takes a few minutes.
 6. Leave the installer window open until you close the game once.
-   - What it does: it finishes the colours then.
+   - 💡 Why: the installer finishes the colours at that moment.
+7. Copy [`GTAIV.EFLC.FusionFix.cfg`](files/gta-4/GTAIV.EFLC.FusionFix.cfg) into the folder `plugins` in the game folder. Click **Replace**.
+   - 💡 Why: FusionFix (a mod that fixes old game bugs) then gets exactly our settings.
+   - 💡 The installer sets only the car camera lines.
 
-7. Copy [`GTAIV.EFLC.FusionFix.cfg`](files/gta-4/GTAIV.EFLC.FusionFix.cfg) into the folder `plugins` in the game folder. Choose **Replace**.
-   - What it does: FusionFix gets exactly the same settings as our game. The installer sets only the car camera lines.
-
-That is all. Continue with [Check that it works](#check-that-it-works).
+That is all! Go on to [Check that it works](#check-that-it-works).
 
 ---
 
 # Way B: by hand
 
-## 1. Download these files
+Here you do every step yourself. Do the steps in this order.
 
-1. **Compatibility mod 1.8.0 and Remix runtime 1.8.0**
-   - Where: [xoxor4d on GitHub](https://github.com/xoxor4d/gta4-rtx/releases/tag/v1.8.0)
-     - [`GTAIV-Remix-CompatibilityMod-1.8.0.zip`](https://github.com/xoxor4d/gta4-rtx/releases/download/v1.8.0/GTAIV-Remix-CompatibilityMod-1.8.0.zip) (211 MB)
-     - [`GTAIV-Remix-RemixRuntime-1.8.0.zip`](https://github.com/xoxor4d/gta4-rtx/releases/download/v1.8.0/GTAIV-Remix-RemixRuntime-1.8.0.zip) (532 MB)
-   - What they do: the first one prepares the game for path tracing. The second one is RTX Remix with path tracing, DLSS, frame generation and DLSS 5.
-2. **Base textures**
-   - Where: [gta4-rtx-base-mod on GitHub](https://codeload.github.com/xoxor4d/gta4-rtx-base-mod/zip/c8bad49d384a4f38d48276685cf7f02d2cf34bb4)
-   - What it does: tells the mod which surfaces are metal, glass, water or lamps.
-3. **AutoPBR textures 1.1.0**
-   - Where: [Google Drive, linked by the mod author](https://drive.usercontent.google.com/download?id=1eaLnOcZI6n5CYMLwG_d0DWCzdxlinCsx&export=download&confirm=t) (1.1 GB)
-   - What it does: adds bumps and shine to the rest of the surfaces.
-4. **Optional: HD textures**, A WARCACORTX 1.5 (7 GB)
-   - Where: [Nexus Mods, mod 858](https://www.nexusmods.com/gta4/mods/858?tab=files) (free login)
-   - How:
-     1. Log in.
-     2. Click the orange button **Manual** at the top, then **Slow download**. It is free.
-   - What it does: sharper walls, roads and cars. You need at least 10 GB of graphics memory.
-5. **Optional: new Niko**, Back from Vice City 1.1
-   - Where: [Nexus Mods, mod 1879](https://www.nexusmods.com/gta4/mods/1879?tab=files). Take both 1.1 files, the main file and "RTX Materials".
-   - How:
-     1. Log in.
-     2. Click the orange button **Manual** at the top, then **Slow download**. It is free.
-   - What it does: new head, hair, beard, hands and clothes.
-6. **The files of this guide**
-   - Where: [download this repo as a zip](https://github.com/HrithikRaj1999/install-game-mod-dlss5/archive/refs/heads/main.zip)
-   - How:
-     1. Click the link above and unpack the zip.
-     2. Open the folder `files\gta-4`.
+## Step 1: Download the files
 
----
+Download these files. Keep them together in one folder.
 
-## 2. Prepare the game
-
-1. **Find the game folder**
-   - Steam: right-click the game, choose **Manage > Browse local files** and open `GTAIV`.
-   - Rockstar launcher: open **Settings**, click the game and choose **View installation folder**.
-   - You are in the right place when you see `GTAIV.exe`.
-2. **Check the version**
-   1. Right-click `GTAIV.exe` and choose **Properties > Details**.
-   2. It must say `1.2.0.59`.
-3. **Copy the whole folder to another drive**
-   - What it does: you can always go back.
-4. **Remove all launch options of GTA IV in Steam**
-   1. In Steam, right-click the game and choose **Properties > General**.
-   2. Empty the box **Launch Options**.
-   - Why: the mod uses its own file `commandline.txt`.
-5. **Only if you already use the normal FusionFix mod**
-   - Rename the folder `update` to `update_originalFF`.
-   - Rename `vulkan.dll` to `vulkan.dll.originalFF`.
-   - Why: the RTX version of FusionFix cannot share these with the normal one.
+1. Download two files from [xoxor4d on GitHub](https://github.com/xoxor4d/gta4-rtx/releases/tag/v1.8.0): the compatibility mod 1.8.0 and the Remix runtime 1.8.0.
+   - [`GTAIV-Remix-CompatibilityMod-1.8.0.zip`](https://github.com/xoxor4d/gta4-rtx/releases/download/v1.8.0/GTAIV-Remix-CompatibilityMod-1.8.0.zip) (211 MB)
+   - [`GTAIV-Remix-RemixRuntime-1.8.0.zip`](https://github.com/xoxor4d/gta4-rtx/releases/download/v1.8.0/GTAIV-Remix-RemixRuntime-1.8.0.zip) (532 MB)
+   - 💡 Why: the compatibility mod gets the game ready for path tracing.
+   - 💡 The Remix runtime is RTX Remix. It brings path tracing, DLSS, frame generation and DLSS 5.
+2. Download the **base textures** from [gta4-rtx-base-mod on GitHub](https://codeload.github.com/xoxor4d/gta4-rtx-base-mod/zip/c8bad49d384a4f38d48276685cf7f02d2cf34bb4).
+   - 💡 Why: they tell the mod which surfaces are metal, glass, water or lamps.
+3. Download the **AutoPBR textures 1.1.0** (1.1 GB) from [Google Drive, linked by the mod author](https://drive.usercontent.google.com/download?id=1eaLnOcZI6n5CYMLwG_d0DWCzdxlinCsx&export=download&confirm=t).
+   - 💡 Why: they add bumps and shine to all the other surfaces.
+4. Optional: download the **HD textures**, A WARCACORTX 1.5 (7 GB), from [Nexus Mods, mod 858](https://www.nexusmods.com/gta4/mods/858?tab=files).
+   1. Log in. The account is free.
+   2. Click the orange button **Manual** at the top.
+   3. Click **Slow download**. It is free.
+   - 💡 Why: walls, roads and cars look sharper.
+   - ⚠️ Careful: you need at least 10 GB of graphics memory.
+5. Optional: download the **new Niko**, Back from Vice City 1.1, from [Nexus Mods, mod 1879](https://www.nexusmods.com/gta4/mods/1879?tab=files).
+   1. Log in.
+   2. Click the orange button **Manual** at the top.
+   3. Click **Slow download**. It is free.
+   - ⚠️ Careful: take both 1.1 files, the main file and "RTX Materials".
+   - 💡 Why: Niko gets a new head, hair, beard, hands and clothes.
+6. Download **the files of this guide**: [download the guide files as a zip](https://github.com/HrithikRaj1999/install-game-mod-dlss5/archive/refs/heads/main.zip).
+   1. Unpack the zip. Right-click it and click **Extract All**.
+   2. Open the folder `files\gta-4`.
+   - 💡 Why: it holds the settings files for the next steps.
 
 ---
 
-## 3. Copy the mods
+## Step 2: Get the game ready
 
-The order matters. Always choose **Replace**.
-
-1. **Open `GTAIV-Remix-CompatibilityMod-1.8.0.zip`** and copy three things into the game folder, in this order:
-   1. Everything inside `GTAIV-Remix-CompatibilityMod`
-      - What it is: the mod itself.
-   2. Everything inside `_installer_options\FusionFix_RTXRemixFork`
-      - What it is: FusionFix for RTX. It repairs many old bugs of the game.
-   3. Everything inside `_installer_options\mode_fullscreen`
-      - What it is: a borderless window that fills the screen.
-2. **Open `GTAIV-Remix-RemixRuntime-1.8.0.zip`**
-   - Copy the folder `.trex` into the game folder.
-   - **Only on Windows 10:** open `.trex` and rename two files:
-     1. `rtxio.dll` to `rtxio_win11.dll`
-     2. `rtxio_win10.dll` to `rtxio.dll`
-3. **Open `GTAIV-AutoPBR-1.1.0.zip`**
-   - Copy the folder `rtx-remix` into the game folder.
-   - Check: you now have `rtx-remix\mods\z_gta4rtx_autopbr`.
-4. **Open the base textures zip**
-   - Open the folder `mods` and copy only the folder `gta4rtx`
-   - Into: `rtx-remix\mods` in the game folder
-   - Check: you now have `rtx-remix\mods\gta4rtx`.
-5. **Make three small text files in `rtx-remix\mods`**
-   - `gta4rtx_commit.txt` with this text: `c8bad49d384a4f38d48276685cf7f02d2cf34bb4`
-   - `gta4rtx_delivery.txt` with this text: `delivery=packaged`
-   - `gta4rtx_autopbr_delivery.txt` with this text: `delivery=packaged`
-   - What they do: they note which texture version is installed and where it came from.
+1. Find the game folder.
+   - **Steam:** right-click the game. Click **Manage > Browse local files**. Open `GTAIV`.
+   - **Rockstar launcher:** open **Settings**. Click the game. Click **View installation folder**.
+   - ✅ Check: you see the file `GTAIV.exe`. Then you are in the right place.
+2. Check the game version.
+   1. Right-click `GTAIV.exe` and click **Properties**.
+   2. Click the tab **Details**.
+   3. Make sure it says `1.2.0.59`.
+3. Copy the whole game folder to another drive.
+   - 💡 Why: this is your backup. You can always go back.
+4. Clear the GTA IV launch options in Steam.
+   1. In Steam, right-click the game and click **Properties**.
+   2. Click **General**.
+   3. Delete all text in the box **Launch Options**.
+   - 💡 Why: the mod uses its own file `commandline.txt` instead.
+5. Only if you already use the normal FusionFix mod: rename two things.
+   1. Rename the folder `update` to `update_originalFF`.
+   2. Rename `vulkan.dll` to `vulkan.dll.originalFF`.
+   - 💡 Why: the RTX version of FusionFix cannot share these with the normal one.
+   - 💡 To rename, click the item once and press **F2**. Type the new name and press **Enter**.
 
 ---
 
-## 4. Graphics settings: `user.conf`
+## Step 3: Copy the mods
 
-**Copy [`user.conf`](files/gta-4/user.conf) into the game folder.** This is what each line does. "Before" is the value of the mod.
+Do these steps in this exact order. The order matters.
+
+When Windows asks, always click **Replace**.
+
+**How to copy everything inside a folder:**
+
+- Open the folder and press **Ctrl + A**. This selects everything.
+- Press **Ctrl + C** to copy.
+- Open the game folder and press **Ctrl + V** to paste.
+
+Now copy the mods:
+
+1. Open `GTAIV-Remix-CompatibilityMod-1.8.0.zip`. Double-click it to look inside.
+2. Copy everything inside `GTAIV-Remix-CompatibilityMod` into the game folder.
+   - 💡 Why: this is the mod itself.
+3. Copy everything inside `_installer_options\FusionFix_RTXRemixFork` into the game folder.
+   - 💡 Why: this is FusionFix for RTX. It repairs many old bugs of the game.
+4. Copy everything inside `_installer_options\mode_fullscreen` into the game folder.
+   - 💡 Why: the game then runs in a borderless window that fills the screen.
+5. Open `GTAIV-Remix-RemixRuntime-1.8.0.zip`.
+6. Copy the folder `.trex` into the game folder.
+7. Only on Windows 10: open `.trex` and rename two files.
+   1. Rename `rtxio.dll` to `rtxio_win11.dll`.
+   2. Then rename `rtxio_win10.dll` to `rtxio.dll`.
+8. Open `GTAIV-AutoPBR-1.1.0.zip`.
+9. Copy the folder `rtx-remix` into the game folder.
+   - ✅ Check: you now have `rtx-remix\mods\z_gta4rtx_autopbr`.
+10. Open the base textures zip. Then open the folder `mods` in it.
+11. Copy only the folder `gta4rtx` into `rtx-remix\mods` in the game folder.
+    - ✅ Check: you now have `rtx-remix\mods\gta4rtx`.
+12. Make three small text files in `rtx-remix\mods`. See below.
+
+### Make the three text files
+
+| File name | Text inside |
+|---|---|
+| `gta4rtx_commit.txt` | `c8bad49d384a4f38d48276685cf7f02d2cf34bb4` |
+| `gta4rtx_delivery.txt` | `delivery=packaged` |
+| `gta4rtx_autopbr_delivery.txt` | `delivery=packaged` |
+
+💡 Why: they note which texture version you have and where it came from.
+
+Do this for each file:
+
+1. Open Notepad. Click **Start**, type `Notepad` and press **Enter**.
+2. Type the text from the table. You can copy it from this page.
+3. Press **Ctrl + S** to save.
+4. Go to the folder `rtx-remix\mods` in your game folder.
+5. Type the file name from the table in the box **File name**.
+6. Click **Save**.
+
+---
+
+## Step 4: Graphics settings (`user.conf`)
+
+**Copy [`user.conf`](files/gta-4/user.conf) into the game folder.** Click **Replace** if Windows asks.
+
+✅ That is all for this step. The list below only explains each line.
+
+"before" shows the value the mod had.
 
 1. **DLSS and frame generation**
    - `rtx.graphicsPreset = 4` - "Custom", so Remix keeps our values
    - `rtx.dlssPreset = 2` - "Custom", so the next line counts
-   - `rtx.qualityDLSS = 3` (before: 4, automatic) - DLSS Quality, the sharpest upscaling
+   - `rtx.qualityDLSS = 3` (before: 4, automatic) - DLSS Quality, the sharpest picture
      - 2 = Balanced, 1 = Performance. Lower is faster.
-   - `rtx.rayreconstruction.preset = 5` - preset E, cleans the noise out of path tracing
+   - `rtx.rayreconstruction.preset = 5` - preset E, removes the grainy noise from path tracing
    - `rtx.dlfg.enable = True` (before: False) - frame generation on
    - `rtx.frameGenerationType = 1` - uses NVIDIA's DLSS frame generation
 2. **DLSS 5**
@@ -158,13 +220,13 @@ The order matters. Always choose **Replace**.
    - `rtx.pathMinBounces = 1` (before: 0) - light bounces at least once
    - `rtx.pathMaxBounces = 4` (before: 2) - light bounces up to 4 times, so dark corners look more real
      - More bounces cost a lot of FPS. 8 was too slow for us.
-   - `rtx.di.initialSampleCount = 64` (before: 30) - checks more lamps per pixel, cleaner light at night
-   - `rtx.di.enableBestLightSampling = False` (before: True) - switches off one extra step of choosing lamps
-   - `rtx.enableTransmissionApproximationInIndirectRays = False` (before: True) - real glass in reflections instead of a shortcut
-4. **Bounced light memory** (the mod learns how light spreads in a place)
+   - `rtx.di.initialSampleCount = 64` (before: 30) - checks more lamps per pixel, so light at night is cleaner
+   - `rtx.di.enableBestLightSampling = False` (before: True) - turns off one extra step of picking lamps
+   - `rtx.enableTransmissionApproximationInIndirectRays = False` (before: True) - real glass in reflections, not a shortcut
+4. **Light memory** (the mod learns how light spreads in a place)
    - `rtx.neuralRadianceCache.qualityPreset = 2` (before: 1) - one quality level higher
    - `rtx.neuralRadianceCache.trainingMaxPathBounces = 9` (before: 7) - learns from longer light paths
-   - `rtx.neuralRadianceCache.targetNumTrainingIterations = 4` (before: 3) - learns a little more per frame
+   - `rtx.neuralRadianceCache.targetNumTrainingIterations = 4` (before: 3) - learns a little more for each picture
    - `rtx.neuralRadianceCache.smallestResolvableFeatureSizeMeters = 0.01` (before: 0.04) - keeps light details down to 1 cm
    - `rtx.neuralRadianceCache.terminationHeuristicThreshold = 0.1` (before: 0.03) - decides when a light ray may stop early
 5. **Textures and sharpness**
@@ -178,27 +240,36 @@ The order matters. Always choose **Replace**.
    - `rtx.tonemap.psycho17.exposure = 1.09` - a little brighter
    - `rtx.tonemap.psycho17.contrast = 1.03` - a little more contrast
    - `rtx.tonemap.psycho17.highlights = 1.2` - brighter lamps and sun
-   - `rtx.tonemap.psycho17.shadows = 0.96` - fine tuning of dark areas, 1 = neutral
+   - `rtx.tonemap.psycho17.shadows = 0.96` - fine-tunes dark areas, 1 = no change
    - `rtx.tonemap.psycho17.purityScale = 1.1` - slightly stronger colours
    - `rtx.tonemap.psycho17.gamutCompressionMode = 1` - keeps very strong colours clean
 
 ### Slower cards
 
-These are starting values that we did not test. Change the lines in `user.conf`:
+We did not test these values. They are only starting values.
+
+How to change `user.conf`:
+
+1. Right-click `user.conf` in the game folder.
+2. Click **Open with**, then **Notepad**.
+3. Change the lines for your card. You find them below.
+4. Press **Ctrl + S** to save.
+
+The lines for your card:
 
 1. **About RTX 4070 or RTX 5070** (not the 5070 Ti)
-   - Only on the RTX 4070: `rtx.neuralUplift.enable = False`
-   - `rtx.qualityDLSS = 2`
-   - `rtx.pathMaxBounces = 3`
+   - Only on the RTX 4070: change `rtx.neuralUplift.enable = True` to `rtx.neuralUplift.enable = False`.
+   - Change `rtx.qualityDLSS = 3` to `rtx.qualityDLSS = 2`.
+   - Change `rtx.pathMaxBounces = 4` to `rtx.pathMaxBounces = 3`.
    - Delete all 5 lines that start with `rtx.neuralRadianceCache`.
 2. **About RTX 4060 or RTX 5060**
-   - The same, but `rtx.qualityDLSS = 1`.
-   - On both cards: `rtx.neuralUplift.enable = False`
-   - Also delete these lines: `rtx.pathMaxBounces`, `rtx.pathMinBounces`, `rtx.di.initialSampleCount`, `rtx.enableTransmissionApproximationInIndirectRays`
+   - Do the same as above, but use `rtx.qualityDLSS = 1`.
+   - On both cards: change to `rtx.neuralUplift.enable = False`.
+   - Also delete these lines: `rtx.pathMaxBounces`, `rtx.pathMinBounces`, `rtx.di.initialSampleCount`, `rtx.enableTransmissionApproximationInIndirectRays`.
 3. **RTX 20 and 30**
-   - The same as RTX 4060, and also:
-   - `rtx.dlfg.enable = False`
-   - `rtx.frameGenerationType = 0`
+   - Do the same as for the RTX 4060.
+   - Also change `rtx.dlfg.enable = True` to `rtx.dlfg.enable = False`.
+   - Also change `rtx.frameGenerationType = 1` to `rtx.frameGenerationType = 0`.
 4. **Graphics memory** (`rtx.texturemanager.budgetPercentageOfAvailableVram`)
    - 16 GB or more: `90`
    - 10 to 12 GB: `70`
@@ -206,34 +277,51 @@ These are starting values that we did not test. Change the lines in `user.conf`:
 
 ---
 
-## 5. Car camera
+## Step 5: Car camera
 
-1. **Copy [`GTAIV.EFLC.FusionFix.cfg`](files/gta-4/GTAIV.EFLC.FusionFix.cfg) into the folder `plugins`. Choose Replace.**
-   - What it does: FusionFix gets exactly the same settings as our game.
-2. **These are the car camera lines in it, below `[MISC]`:**
-   - `CenteredVehCam = 1` - the camera stays exactly behind the car (0 = a little to the side)
-   - `CameraTurnSpeedKBInCar = 7` - with the mouse, it swings back at full speed (0 = slow, 7 = fastest)
-   - `CameraTurnSpeedPadInCar = 7` - the same with a controller
-   - `DelayBeforeCenteringCameraKBInCar = 0` - with the mouse, it does not wait before it swings back
-   - `DelayBeforeCenteringCameraPadInCar = 0` - the same with a controller
-3. **These lines come from the mod:**
-   - `Windowed = 1` and `BorderlessWindowed = 1` - borderless window
-   - `SkipIntro = 1` - skips the intro videos
-   - `RawInput = 1` - direct mouse control
+**Copy [`GTAIV.EFLC.FusionFix.cfg`](files/gta-4/GTAIV.EFLC.FusionFix.cfg) into the folder `plugins` in the game folder.** Click **Replace**.
+
+- 💡 Why: FusionFix then gets exactly the same settings as our game.
+
+✅ That is all for this step. Below you see what is in the file.
+
+**The car camera lines** (below `[MISC]`):
+
+- `CenteredVehCam = 1` - the camera stays right behind the car (0 = a little to the side)
+- `CameraTurnSpeedKBInCar = 7` - with the mouse, it swings back at full speed (0 = slow, 7 = fastest)
+- `CameraTurnSpeedPadInCar = 7` - the same with a controller
+- `DelayBeforeCenteringCameraKBInCar = 0` - with the mouse, it swings back right away
+- `DelayBeforeCenteringCameraPadInCar = 0` - the same with a controller
+
+**Lines that come from the mod:**
+
+- `Windowed = 1` and `BorderlessWindowed = 1` - a borderless window
+- `SkipIntro = 1` - skips the intro videos
+- `RawInput = 1` - direct mouse control
 
 You can also change the camera in the game: **Esc > Controls**.
 
 ---
 
-## 6. Bluer sky and clearer air
+## Step 6: Blue sky and clear air
 
-The sunny weather of the mod has too much haze, so the sky looks grey. Open these files in `rtx_comp\weather_presets` with Notepad. Search for the name, then change only the number.
+The sunny weather of the mod has too much haze. So the sky looks grey. Here you fix that.
+
+1. Open the folder `rtx_comp\weather_presets` in the game folder.
+2. Open `sunny_windy.conf` with Notepad. Right-click it, click **Open with**, then **Notepad**.
+3. Press **Ctrl + F** and search for the first name in the list below.
+4. Change only the numbers. Change the **Old** numbers to the **New** numbers.
+5. Do this for every name under that file.
+6. Press **Ctrl + S** to save.
+7. Do the same for `sunny.conf` and `clear.conf`.
+
+**What to change:**
 
 1. **`sunny_windy.conf`**
    - `partlyCloudy_airDensity`
      - Old: `4.3500`
      - New: `1.0000`
-     - What it does: normal air. The old value was more than 4 times too thick.
+     - What it does: normal air. The old air was more than 4 times too thick.
    - `partlyCloudy_aerosolDensity`
      - Old: `0.8500`
      - New: `0.5000`
@@ -249,7 +337,7 @@ The sunny weather of the mod has too much haze, so the sky looks grey. Open thes
    - `partlyCloudy_skyIndirectRadianceScale`
      - Old: `1.5000`
      - New: `1.0000`
-     - What it does: normal strength of the light from the sky.
+     - What it does: normal strength for the light from the sky.
    - `partlyCloudy_transmittanceMeasurementDistanceMeters`
      - Old: `87.7854`
      - New: `141.4213`
@@ -279,138 +367,157 @@ The sunny weather of the mod has too much haze, so the sky looks grey. Open thes
    - `clear_sunIlluminance`
      - Old: `20.0000, 20.0000, 20.0000`
      - New: `18.0000, 19.2000, 22.0000`
-     - What it does: slightly cooler, more natural sunlight.
+     - What it does: a bit cooler, more natural sunlight.
 
-Rain, fog and storm stay as the author made them.
-
----
-
-## 7. Shinier cars
-
-1. **Copy [`a_dlss5_cars.toml`](files/gta-4/a_dlss5_cars.toml)**
-   - Into: `rtx_comp\addon_settings`
-2. **It holds one value**
-   - `vehicle_dirt_expo = 6.00` (before: 3.00)
-     - What it does: a little dirt no longer makes the paint dull. Higher is cleaner.
+Do not change rain, fog and storm. They stay as the author made them.
 
 ---
 
-## 8. First start and colours
+## Step 7: Shinier cars
 
-1. **Start the game.** The first start takes a few minutes.
-   - Load a game or start a new one, then close the game.
-   - What it does: the mod writes its settings file. Do not create this file yourself, or the game crashes at the start.
-2. **Open `rtx_comp\comp_settings.toml` in Notepad**
-3. **Change this line**
-   - Old: `timecycle_desaturation_enabled = true`
-   - New: `timecycle_desaturation_enabled = false`
-     - What it does: weather and time of day no longer wash out the colours.
-4. **Check this line, but do not change it**
-   - `timecycle_colorcorrection_influence = 2.00`
-     - What it does: it sets the brightness of the whole picture. `1.00` is about 40% darker, and `0.00` gives a black screen.
+1. Copy [`a_dlss5_cars.toml`](files/gta-4/a_dlss5_cars.toml) into `rtx_comp\addon_settings` in the game folder.
+   - 💡 Why: a little dirt no longer makes the paint dull.
+
+The file holds one value: `vehicle_dirt_expo = 6.00` (before: 3.00). Higher is cleaner.
 
 ---
 
-## 9. Optional: HD textures
+## Step 8: First start and colours
 
-1. **Unpack `A_WARCACORTX-1.5.rar`**
-   - Copy the folder `A_WARCACORTX` into `rtx-remix\mods`.
-2. **Copy the folder `0_dlss5_hd_fixes` from [`files/gta-4`](files/gta-4) into `rtx-remix\mods`**
-   - Why: the pack makes some cars look like mirrors. This small fix brings the paint back.
-     - `metallic_constant = 0` - the paint is not bare metal
-     - `reflection_roughness_constant = 0.045` - smooth and shiny, but not a mirror
-   - Keep the name. The `0` at the start makes it win over the pack.
+1. Start the game. The first start takes a few minutes.
+2. Load a saved game or start a new one.
+3. Close the game.
+   - 💡 Why: the mod now writes its settings file, `comp_settings.toml`.
+   - ⚠️ Careful: never create this file yourself. Then the game crashes at the start.
+4. Open `rtx_comp\comp_settings.toml` with Notepad.
+5. Change `timecycle_desaturation_enabled = true` to `timecycle_desaturation_enabled = false`.
+   - 💡 Why: weather and time of day no longer wash out the colours.
+6. Find `timecycle_colorcorrection_influence`. Make sure it says `timecycle_colorcorrection_influence = 2.00`.
+   - ⚠️ Careful: do not change this line.
+   - 💡 Why: it sets how bright the whole picture is.
+   - 💡 `1.00` is about 40% darker. `0.00` gives a black screen.
+7. Press **Ctrl + S** to save.
 
 ---
 
-## 10. Optional: new Niko
+## Step 9: HD textures (optional)
 
-1. **Open the main file (1.1)**
-   - Open `Back from Vice City 1.1\GTA IV files`.
-   - Copy everything inside into `update\pc\models\cdimages` in the game folder.
-     - Check: you now have `playerped.rpf` and `pedprops.img` there.
-     - Your original Niko in the folder `pc` is not changed.
-2. **Open the "RTX Materials" file (1.1)**
-   - Open `Back from Vice City 1.1 RTX`.
-   - Copy the folders `0_NikoGTA6` and `0_NikoGTA6Young` into `rtx-remix\mods`.
-     - What it does: real skin and hair. Without it he looks plain.
+Skip this step if you did not download the HD textures.
+
+1. Unpack `A_WARCACORTX-1.5.rar`.
+2. Copy the folder `A_WARCACORTX` into `rtx-remix\mods`.
+3. Copy the folder `0_dlss5_hd_fixes` from [`files/gta-4`](files/gta-4) into `rtx-remix\mods`.
+   - 💡 Why: the pack makes some cars look like mirrors. This small fix brings the paint back.
+   - ⚠️ Careful: keep the name. The `0` at the start makes it win over the pack.
+
+The fix has two values:
+
+- `metallic_constant = 0` - the paint is not bare metal
+- `reflection_roughness_constant = 0.045` - smooth and shiny, but not a mirror
+
+---
+
+## Step 10: New Niko (optional)
+
+Skip this step if you did not download the new Niko.
+
+1. Open the main file (1.1).
+2. Open the folder `Back from Vice City 1.1\GTA IV files` in it.
+3. Copy everything inside into `update\pc\models\cdimages` in the game folder.
+   - ✅ Check: you now see `playerped.rpf` and `pedprops.img` there.
+   - 💡 Your original Niko in the folder `pc` is not changed.
+4. Open the "RTX Materials" file (1.1).
+5. Open the folder `Back from Vice City 1.1 RTX` in it.
+6. Copy the folders `0_NikoGTA6` and `0_NikoGTA6Young` into `rtx-remix\mods`.
+   - 💡 Why: they give him real skin and hair. Without them he looks plain.
 
 ---
 
 # Check that it works
 
-1. **Press Alt+X in the game**
-   - This opens all graphics settings.
-2. **Look at the tab General**
+1. Start the game.
+2. Press **Alt + X** in the game.
+   - 💡 Why: this opens all graphics settings.
+3. Click the tab **General**.
+4. Make sure you see this:
    - **DLSS Mode:** Quality
    - **Frame generation:** DLSS, 2x
    - **DLSS-NR** (this is DLSS 5): on, Model B
-3. **Changed something?** Press **Save Settings**.
+5. Did you change something? Click **Save Settings**.
 
 **Other keys**
 
-- **F4** - menu of the mod
-- **Esc > Controls** - camera
+- **F4** - the menu of the mod
+- **Esc > Controls** - the camera
 
 ---
 
-# Problems
+# If something goes wrong
 
-1. **Stutter or short freezes**
-   - Set `rtx.texturemanager.budgetPercentageOfAvailableVram` from `90` to `60`.
+Most fixes are in `user.conf` in the game folder. Open it with Notepad. Change the line. Save with **Ctrl + S**.
+
+1. **The game stutters or freezes for a moment**
+   - Find `rtx.texturemanager.budgetPercentageOfAvailableVram`. Change `90` to `60`.
 2. **Low FPS**
-   1. Set `rtx.qualityDLSS` from `3` to `2`.
-   2. Set `rtx.pathMaxBounces` from `4` to `2`.
+   1. Find `rtx.qualityDLSS`. Change `3` to `2`.
+   2. Find `rtx.pathMaxBounces`. Change `4` to `2`.
 3. **Textures flicker or look too sharp**
-   - Set `rtx.upscalingMipBias` to `0`.
+   - Find `rtx.upscalingMipBias`. Change it to `0`.
 4. **The picture is black or very dark**
-   - Check that `timecycle_colorcorrection_influence` is `2.00`, then restart the game.
+   1. Open `rtx_comp\comp_settings.toml` with Notepad.
+   2. Make sure it says `timecycle_colorcorrection_influence = 2.00`.
+   3. Restart the game.
 5. **The game does not start**
-   - Install Microsoft's [DirectX End-User Runtimes (June 2010)](https://www.microsoft.com/en-us/download/details.aspx?id=8109).
-   - Check that the game has no launch options in Steam.
+   1. Install Microsoft's [DirectX End-User Runtimes (June 2010)](https://www.microsoft.com/en-us/download/details.aspx?id=8109).
+   2. Make sure the game has no launch options in Steam.
 
 ---
 
 # Play without the mod or remove it
 
-1. **Switch it off for a while**
-   - Double-click `_toggle-gta4-rtx.bat` in the game folder. Do it again to switch it back on.
+1. **Switch the mod off for a while**
+   - Double-click `_toggle-gta4-rtx.bat` in the game folder.
+   - Double-click it again to switch the mod back on.
 2. **Remove only the HD textures**
    - Delete `A_WARCACORTX` and `0_dlss5_hd_fixes` in `rtx-remix\mods`.
 3. **Remove only the new Niko**
    - Delete `playerped.rpf` and `pedprops.img` in `update\pc\models\cdimages`.
    - Delete `0_NikoGTA6` and `0_NikoGTA6Young` in `rtx-remix\mods`.
 4. **Remove everything**
-   - Delete the game folder and put your backup copy back.
+   - Delete the game folder.
+   - Put your backup copy back.
 
 ---
 
 # All settings in one place
 
-Every file and value of way B on one page. Way A writes the same values. All paths start in the game folder.
+For experts: every file and value of way B on one page. Way A writes the same values.
 
-1. **From the mod, do not change** ([step 3](#3-copy-the-mods))
-   - `commandline.txt`: `-d3dst` `-availablevidmem 4096` `-nomemrestrict` `-forcer2vb` `-noswapdelay` `-noprecache`
-     - What it does: start options of the mod, for example more video memory for the game.
-   - `update\common\data\visualSettings.dat` comes from FusionFix for RTX. It makes car lights less blinding:
-     - `car.taillight.emissive.on` `9.00` (game: 15.00)
-     - `car.indicator.emissive.on` `12.00` (game: 18.00)
-     - `car.siren.intensity` `18.00` (game: 35.00)
-   - `rtx-remix\mods\gta4rtx_commit.txt`, `gta4rtx_delivery.txt`, `gta4rtx_autopbr_delivery.txt` - notes about the texture version
-2. **`user.conf`** - 32 lines, copy [the file](files/gta-4/user.conf) as it is ([step 4](#4-graphics-settings-userconf))
-   - Slower card? Delete the lines from [Slower cards](#slower-cards).
-3. **`plugins\GTAIV.EFLC.FusionFix.cfg`** - copy [the file](files/gta-4/GTAIV.EFLC.FusionFix.cfg) as it is ([step 5](#5-car-camera)). Our changes in it:
+All paths start in the game folder.
+
+1. **`commandline.txt`** - from the mod, do not change ([Step 3](#step-3-copy-the-mods))
+   - `-d3dst` `-availablevidmem 4096` `-nomemrestrict` `-forcer2vb` `-noswapdelay` `-noprecache`
+   - These are start options of the mod. For example, more video memory for the game.
+2. **`update\common\data\visualSettings.dat`** - from FusionFix for RTX, do not change. Car lights are less blinding:
+   - `car.taillight.emissive.on` `9.00` (game: 15.00)
+   - `car.indicator.emissive.on` `12.00` (game: 18.00)
+   - `car.siren.intensity` `18.00` (game: 35.00)
+3. **`rtx-remix\mods\gta4rtx_commit.txt`, `gta4rtx_delivery.txt`, `gta4rtx_autopbr_delivery.txt`** ([Step 3](#step-3-copy-the-mods))
+   - Notes about the texture version. Do not change them.
+4. **`user.conf`** - 32 lines. Copy [the file](files/gta-4/user.conf) as it is ([Step 4](#step-4-graphics-settings-userconf)).
+   - Slower card? Change or delete the lines as in [Slower cards](#slower-cards).
+5. **`plugins\GTAIV.EFLC.FusionFix.cfg`** - copy [the file](files/gta-4/GTAIV.EFLC.FusionFix.cfg) as it is ([Step 5](#step-5-car-camera)). Our changes in it:
    - `CenteredVehCam = 1`
    - `CameraTurnSpeedKBInCar = 7` and `CameraTurnSpeedPadInCar = 7`
    - `DelayBeforeCenteringCameraKBInCar = 0` and `DelayBeforeCenteringCameraPadInCar = 0`
-4. **`rtx_comp\weather_presets\`**: `sunny_windy.conf`, `sunny.conf`, `clear.conf` ([step 6](#6-bluer-sky-and-clearer-air))
-   - Old and new value of every line are in step 6.
-5. **`rtx_comp\addon_settings\a_dlss5_cars.toml`** ([step 7](#7-shinier-cars))
+6. **`rtx_comp\weather_presets\`**: `sunny_windy.conf`, `sunny.conf`, `clear.conf` ([Step 6](#step-6-blue-sky-and-clear-air))
+   - The old and new value of every line are in Step 6.
+7. **`rtx_comp\addon_settings\a_dlss5_cars.toml`** ([Step 7](#step-7-shinier-cars))
    - `vehicle_dirt_expo = 6.00`
-6. **`rtx_comp\comp_settings.toml`**, after the first start ([step 8](#8-first-start-and-colours))
+8. **`rtx_comp\comp_settings.toml`**, after the first start ([Step 8](#step-8-first-start-and-colours))
    - `timecycle_desaturation_enabled = false`
    - `timecycle_colorcorrection_influence = 2.00` - only check it
-7. **`rtx-remix\mods\0_dlss5_hd_fixes\mod.usda`**, only with the HD textures ([step 9](#9-optional-hd-textures))
+9. **`rtx-remix\mods\0_dlss5_hd_fixes\mod.usda`**, only with the HD textures ([Step 9](#step-9-hd-textures-optional))
    - `metallic_constant = 0`
    - `reflection_roughness_constant = 0.045`
 
